@@ -2,21 +2,75 @@
 
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
-import { FolderKanban, Plus, X } from "lucide-react";
+import { FolderKanban, Plus, X, MoreVertical, Edit2, Trash2 } from "lucide-react";
+import { Project, mockProjects } from "@/lib/mock-data";
 
 interface ProjectSidebarProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenCreate: () => void;
+  onOpenRename: (project: Project) => void;
+  onOpenDelete: (project: Project) => void;
 }
 
-export function ProjectSidebar({ isOpen, onClose }: ProjectSidebarProps) {
+export function ProjectSidebar({ isOpen, onClose, onOpenCreate, onOpenRename, onOpenDelete }: ProjectSidebarProps) {
+  const myProjects = mockProjects.filter((p) => p.role === 'owner');
+  const sharedProjects = mockProjects.filter((p) => p.role !== 'owner');
+
+  const renderProjectList = (projects: Project[]) => {
+    if (projects.length === 0) {
+      return (
+        <div className="flex flex-1 flex-col items-center justify-center rounded-lg border border-dashed border-border p-6 text-center mt-4">
+          <FolderKanban className="mb-3 h-8 w-8 text-muted-foreground" />
+          <h3 className="text-sm font-medium text-foreground">No projects found</h3>
+        </div>
+      );
+    }
+
+    return (
+      <div className="flex flex-col gap-1 w-full mt-4">
+        {projects.map((p) => (
+          <div key={p.id} className="flex items-center justify-between group rounded-md p-2 hover:bg-muted/50 cursor-pointer">
+            <div className="flex items-center gap-3 truncate">
+              <FolderKanban className="h-4 w-4 text-muted-foreground" />
+              <span className="text-sm font-medium truncate">{p.name}</span>
+            </div>
+            {p.role === 'owner' && (
+              <div className="flex items-center gap-1 opacity-50 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-7 w-7 text-muted-foreground hover:text-foreground"
+                  onClick={(e) => { e.stopPropagation(); onOpenRename(p); }}
+                  title="Rename Project"
+                >
+                  <Edit2 className="h-3.5 w-3.5" />
+                </Button>
+                <Button 
+                  variant="ghost" 
+                  size="icon" 
+                  className="h-7 w-7 text-destructive hover:text-destructive hover:bg-destructive/10"
+                  onClick={(e) => { e.stopPropagation(); onOpenDelete(p); }}
+                  title="Delete Project"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                </Button>
+              </div>
+            )}
+          </div>
+        ))}
+      </div>
+    );
+  };
+
   return (
     <>
       {/* Optional invisible backdrop to click to close */}
       {isOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/10 backdrop-blur-xs md:hidden"
+          className="fixed inset-0 z-30 bg-black/50 backdrop-blur-sm md:hidden"
           onClick={onClose}
         />
       )}
@@ -50,32 +104,18 @@ export function ProjectSidebar({ isOpen, onClose }: ProjectSidebarProps) {
             <TabsTrigger value="shared">Shared</TabsTrigger>
           </TabsList>
 
-          <TabsContent
-            value="my-projects"
-            className="mt-4 flex flex-1 flex-col items-center justify-center rounded-lg border border-dashed border-border p-6 text-center"
-          >
-            <FolderKanban className="mb-3 h-8 w-8 text-muted-foreground" />
-            <h3 className="text-sm font-medium text-foreground">No projects found</h3>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Create your first project to get started.
-            </p>
+          <TabsContent value="my-projects" className="flex flex-1 flex-col data-[state=inactive]:hidden">
+            {renderProjectList(myProjects)}
           </TabsContent>
 
-          <TabsContent
-            value="shared"
-            className="mt-4 flex flex-1 flex-col items-center justify-center rounded-lg border border-dashed border-border p-6 text-center"
-          >
-            <FolderKanban className="mb-3 h-8 w-8 text-muted-foreground" />
-            <h3 className="text-sm font-medium text-foreground">No shared projects</h3>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Projects shared with you will appear here.
-            </p>
+          <TabsContent value="shared" className="flex flex-1 flex-col data-[state=inactive]:hidden">
+            {renderProjectList(sharedProjects)}
           </TabsContent>
         </Tabs>
 
         {/* Action Button at the Bottom */}
         <div className="border-t border-border p-4">
-          <Button className="w-full justify-center gap-2" size="default">
+          <Button className="w-full justify-center gap-2" size="default" onClick={onOpenCreate}>
             <Plus className="h-4 w-4" />
             New Project
           </Button>

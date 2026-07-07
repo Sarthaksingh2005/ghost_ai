@@ -4,11 +4,11 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Not started
+- Project Dialogs Implementation
 
 ## Current Goal
 
-- Define the immediate implementation goal here.
+- Implement the `/editor` home screen, project dialogs (Create, Rename, Delete), and sidebar actions using mock data.
 
 ## Completed
 
@@ -18,7 +18,7 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## In Progress
 
-- None yet.
+- Implement Project Dialogs (04-project-dialogs.md).
 
 ## Next Up
 
