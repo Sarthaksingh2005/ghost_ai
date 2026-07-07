@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/button";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { UserButton } from "@clerk/nextjs";
 
 interface EditorNavbarProps {
   isSidebarOpen: boolean;
@@ -43,7 +44,7 @@ export function EditorNavbar({
 
       {/* Right Section */}
       <div className="flex items-center gap-2">
-        {/* Empty for now */}
+        <UserButton />
       </div>
     </header>
   );

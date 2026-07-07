@@ -14,6 +14,7 @@ Update this file whenever the current phase, active feature, or implementation s
 
 - Configure shadcn/ui and add UI primitive components (Button, Card, Dialog, Input, Tabs, Textarea, ScrollArea) matching the dark theme in globals.css.
 - Implement the top navbar and floating left sidebar shell (project sidebar) as specified in 02-editor.md.
+- Implement Clerk authentication (provider, proxy, sign-in/sign-up pages, redirects, user button) as specified in 03-auth.md.
 
 ## In Progress
 
