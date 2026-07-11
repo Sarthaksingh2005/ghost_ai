@@ -2,12 +2,12 @@
 
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { Project } from "@/lib/mock-data";
+import { ProjectItem } from "@/hooks/use-project-actions";
 
 interface DeleteProjectDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  project: Project | null;
+  project: ProjectItem | null;
   isSubmitting: boolean;
   onSubmit: (e: React.FormEvent) => void;
 }

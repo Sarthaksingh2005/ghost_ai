@@ -18,7 +18,12 @@ function createPrismaClient(): PrismaClient {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { PrismaPg } = require("@prisma/adapter-pg");
 
-  const pool = new pg.Pool({ connectionString: url });
+  let connectionString = url;
+  if (connectionString.includes("sslmode=require") && !connectionString.includes("uselibpqcompat")) {
+    connectionString += connectionString.includes("?") ? "&uselibpqcompat=true" : "?uselibpqcompat=true";
+  }
+
+  const pool = new pg.Pool({ connectionString });
   const adapter = new PrismaPg(pool);
 
   return new PrismaClient({ adapter });

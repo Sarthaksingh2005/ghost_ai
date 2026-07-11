@@ -5,21 +5,33 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import { FolderKanban, Plus, X, MoreVertical, Edit2, Trash2 } from "lucide-react";
-import { Project, mockProjects } from "@/lib/mock-data";
+import { ProjectItem } from "@/hooks/use-project-actions";
+import { useRouter } from "next/navigation";
 
 interface ProjectSidebarProps {
   isOpen: boolean;
   onClose: () => void;
   onOpenCreate: () => void;
-  onOpenRename: (project: Project) => void;
-  onOpenDelete: (project: Project) => void;
+  onOpenRename: (project: ProjectItem) => void;
+  onOpenDelete: (project: ProjectItem) => void;
+  myProjects: ProjectItem[];
+  sharedProjects: ProjectItem[];
+  activeProjectId?: string;
 }
 
-export function ProjectSidebar({ isOpen, onClose, onOpenCreate, onOpenRename, onOpenDelete }: ProjectSidebarProps) {
-  const myProjects = mockProjects.filter((p) => p.role === 'owner');
-  const sharedProjects = mockProjects.filter((p) => p.role !== 'owner');
+export function ProjectSidebar({
+  isOpen,
+  onClose,
+  onOpenCreate,
+  onOpenRename,
+  onOpenDelete,
+  myProjects,
+  sharedProjects,
+  activeProjectId,
+}: ProjectSidebarProps) {
+  const router = useRouter();
 
-  const renderProjectList = (projects: Project[]) => {
+  const renderProjectList = (projects: ProjectItem[], isOwner: boolean) => {
     if (projects.length === 0) {
       return (
         <div className="flex flex-1 flex-col items-center justify-center rounded-lg border border-dashed border-border p-6 text-center mt-4">
@@ -32,17 +44,26 @@ export function ProjectSidebar({ isOpen, onClose, onOpenCreate, onOpenRename, on
     return (
       <div className="flex flex-col gap-1 w-full mt-4">
         {projects.map((p) => (
-          <div key={p.id} className="flex items-center justify-between group rounded-md p-2 hover:bg-muted/50 cursor-pointer">
+          <div 
+            key={p.id} 
+            className={cn(
+              "flex items-center justify-between group rounded-md p-2 cursor-pointer transition-colors",
+              activeProjectId === p.id
+                ? "bg-primary/10 text-primary"
+                : "hover:bg-muted/50 text-foreground"
+            )}
+            onClick={() => router.push(`/editor/${p.id}`)}
+          >
             <div className="flex items-center gap-3 truncate">
-              <FolderKanban className="h-4 w-4 text-muted-foreground" />
+              <FolderKanban className={cn("h-4 w-4", activeProjectId === p.id ? "text-primary" : "text-muted-foreground")} />
               <span className="text-sm font-medium truncate">{p.name}</span>
             </div>
-            {p.role === 'owner' && (
+            {isOwner && (
               <div className="flex items-center gap-1 opacity-50 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
                 <Button 
                   variant="ghost" 
                   size="icon" 
-                  className="h-7 w-7 text-muted-foreground hover:text-foreground"
+                  className={cn("h-7 w-7", activeProjectId === p.id ? "text-primary hover:text-primary" : "text-muted-foreground hover:text-foreground")}
                   onClick={(e) => { e.stopPropagation(); onOpenRename(p); }}
                   title="Rename Project"
                 >
@@ -77,7 +98,7 @@ export function ProjectSidebar({ isOpen, onClose, onOpenCreate, onOpenRename, on
 
       <aside
         className={cn(
-          "fixed bottom-0 left-0 top-14 z-40 flex w-80 flex-col border-r border-border bg-card text-card-foreground transition-transform duration-300 ease-in-out",
+          "fixed bottom-0 left-0 top-14 z-40 flex w-80 flex-col border-r border-white/10 bg-[#111114]/80 backdrop-blur-xl text-foreground transition-transform duration-300 ease-in-out",
           isOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -105,11 +126,11 @@ export function ProjectSidebar({ isOpen, onClose, onOpenCreate, onOpenRename, on
           </TabsList>
 
           <TabsContent value="my-projects" className="flex flex-1 flex-col data-[state=inactive]:hidden">
-            {renderProjectList(myProjects)}
+            {renderProjectList(myProjects, true)}
           </TabsContent>
 
           <TabsContent value="shared" className="flex flex-1 flex-col data-[state=inactive]:hidden">
-            {renderProjectList(sharedProjects)}
+            {renderProjectList(sharedProjects, false)}
           </TabsContent>
         </Tabs>
 

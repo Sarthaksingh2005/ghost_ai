@@ -47,7 +47,7 @@ export function CreateProjectDialog({
             </div>
             {projectName && (
               <div className="text-sm text-muted-foreground">
-                URL: <span className="text-foreground font-mono">ghost.ai/p/{projectSlug}</span>
+                Room ID: <span className="text-foreground font-mono">{projectSlug}</span>
               </div>
             )}
           </div>
