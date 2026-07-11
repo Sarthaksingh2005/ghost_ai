@@ -16,6 +16,7 @@ interface ProjectSidebarProps {
   onOpenDelete: (project: ProjectItem) => void;
   myProjects: ProjectItem[];
   sharedProjects: ProjectItem[];
+  activeProjectId?: string;
 }
 
 export function ProjectSidebar({
@@ -26,6 +27,7 @@ export function ProjectSidebar({
   onOpenDelete,
   myProjects,
   sharedProjects,
+  activeProjectId,
 }: ProjectSidebarProps) {
   const router = useRouter();
 
@@ -44,11 +46,16 @@ export function ProjectSidebar({
         {projects.map((p) => (
           <div 
             key={p.id} 
-            className="flex items-center justify-between group rounded-md p-2 hover:bg-muted/50 cursor-pointer"
+            className={cn(
+              "flex items-center justify-between group rounded-md p-2 cursor-pointer transition-colors",
+              activeProjectId === p.id
+                ? "bg-primary/10 text-primary"
+                : "hover:bg-muted/50 text-foreground"
+            )}
             onClick={() => router.push(`/editor/${p.id}`)}
           >
             <div className="flex items-center gap-3 truncate">
-              <FolderKanban className="h-4 w-4 text-muted-foreground" />
+              <FolderKanban className={cn("h-4 w-4", activeProjectId === p.id ? "text-primary" : "text-muted-foreground")} />
               <span className="text-sm font-medium truncate">{p.name}</span>
             </div>
             {isOwner && (
@@ -56,7 +63,7 @@ export function ProjectSidebar({
                 <Button 
                   variant="ghost" 
                   size="icon" 
-                  className="h-7 w-7 text-muted-foreground hover:text-foreground"
+                  className={cn("h-7 w-7", activeProjectId === p.id ? "text-primary hover:text-primary" : "text-muted-foreground hover:text-foreground")}
                   onClick={(e) => { e.stopPropagation(); onOpenRename(p); }}
                   title="Rename Project"
                 >
@@ -91,7 +98,7 @@ export function ProjectSidebar({
 
       <aside
         className={cn(
-          "fixed bottom-0 left-0 top-14 z-40 flex w-80 flex-col border-r border-border bg-card text-card-foreground transition-transform duration-300 ease-in-out",
+          "fixed bottom-0 left-0 top-14 z-40 flex w-80 flex-col border-r border-white/10 bg-[#111114]/80 backdrop-blur-xl text-foreground transition-transform duration-300 ease-in-out",
           isOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >

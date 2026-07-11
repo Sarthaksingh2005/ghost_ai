@@ -19,6 +19,8 @@ Update this file whenever the current phase, active feature, or implementation s
 - Setup Prisma data models, client singleton with Accelerate vs adapter-pg branching, and first migration (05-prisma.md).
 - Implement backend Project API routes (GET, POST, PATCH, DELETE) with Clerk authentication, default naming, and ownership protection (06-project-apis.md).
 - Wire editor home sidebar, dynamic workspace page routing, and useProjectActions hooks to real database endpoints (07-wire-editor-home.md).
+- Build the `/editor/[projectId]` workspace shell layout, dynamic components, and server-side authentication access helpers (08-editor-workspace-shell.md).
+- Implement the share dialog, collaborator list, invitation management, and Clerk Backend API integration (09-share-dialog.md).
 
 ## In Progress
 
