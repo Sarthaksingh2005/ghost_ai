@@ -7,11 +7,13 @@ import { UserButton } from "@clerk/nextjs";
 interface EditorNavbarProps {
   isSidebarOpen: boolean;
   onToggleSidebar: () => void;
+  activeProjectName?: string;
 }
 
 export function EditorNavbar({
   isSidebarOpen,
   onToggleSidebar,
+  activeProjectName,
 }: EditorNavbarProps) {
   return (
     <header className="flex h-14 w-full items-center justify-between border-b border-border bg-background px-4">
@@ -38,7 +40,7 @@ export function EditorNavbar({
       {/* Center Section */}
       <div className="flex items-center justify-center">
         <span className="text-xs font-medium text-muted-foreground">
-          Workspace
+          {activeProjectName || "Workspace"}
         </span>
       </div>
 

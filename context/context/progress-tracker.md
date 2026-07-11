@@ -17,14 +17,16 @@ Update this file whenever the current phase, active feature, or implementation s
 - Implement Clerk authentication (provider, proxy, sign-in/sign-up pages, redirects, user button) as specified in 03-auth.md.
 - Implement Project Dialogs (04-project-dialogs.md): editor home screen, Create/Rename/Delete dialogs, sidebar actions with mock data.
 - Setup Prisma data models, client singleton with Accelerate vs adapter-pg branching, and first migration (05-prisma.md).
+- Implement backend Project API routes (GET, POST, PATCH, DELETE) with Clerk authentication, default naming, and ownership protection (06-project-apis.md).
+- Wire editor home sidebar, dynamic workspace page routing, and useProjectActions hooks to real database endpoints (07-wire-editor-home.md).
 
 ## In Progress
 
-- None. Ready for next step.
+- All feature spec steps completed successfully. Ready for next instructions.
 
 ## Next Up
 
-- Add the next planned feature unit here.
+- Not started. waiting for next specification.
 
 ## Open Questions
 
