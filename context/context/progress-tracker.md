@@ -4,21 +4,23 @@ Update this file whenever the current phase, active feature, or implementation s
 
 ## Current Phase
 
-- Not started
+- Prisma Data Models & Client Setup
 
 ## Current Goal
 
-- Define the immediate implementation goal here.
+- Add Project and ProjectCollaborator models, Prisma client singleton, and run first migration (05-prisma.md).
 
 ## Completed
 
 - Configure shadcn/ui and add UI primitive components (Button, Card, Dialog, Input, Tabs, Textarea, ScrollArea) matching the dark theme in globals.css.
 - Implement the top navbar and floating left sidebar shell (project sidebar) as specified in 02-editor.md.
 - Implement Clerk authentication (provider, proxy, sign-in/sign-up pages, redirects, user button) as specified in 03-auth.md.
+- Implement Project Dialogs (04-project-dialogs.md): editor home screen, Create/Rename/Delete dialogs, sidebar actions with mock data.
+- Setup Prisma data models, client singleton with Accelerate vs adapter-pg branching, and first migration (05-prisma.md).
 
 ## In Progress
 
-- None yet.
+- None. Ready for next step.
 
 ## Next Up
 

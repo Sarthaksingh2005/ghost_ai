@@ -35,7 +35,6 @@ export default function RootLayout({
             theme: shadcn,
             variables: {
               colorPrimary: "#1ae2d5",
-              colorTextOnPrimaryBackground: "#000000"
             }
           }}
         >
