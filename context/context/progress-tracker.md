@@ -21,6 +21,9 @@ Update this file whenever the current phase, active feature, or implementation s
 - Wire editor home sidebar, dynamic workspace page routing, and useProjectActions hooks to real database endpoints (07-wire-editor-home.md).
 - Build the `/editor/[projectId]` workspace shell layout, dynamic components, and server-side authentication access helpers (08-editor-workspace-shell.md).
 - Implement the share dialog, collaborator list, invitation management, and Clerk Backend API integration (09-share-dialog.md).
+- Configure Liveblocks presence, user metadata, cached Node client, and Access Token auth route (10-liveblocks-setup.md).
+- Implement the collaborative React Flow canvas with Liveblocks syncing, custom ErrorBoundary, and ClientSideSuspense (11-base-canvas.md).
+- Implement the floating shape panel toolbar with HTML5 drag-and-drop to spawn custom canvas nodes (12-shape-panel.md).
 
 ## In Progress
 

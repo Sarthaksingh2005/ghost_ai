@@ -11,6 +11,7 @@ import { CreateProjectDialog } from "@/components/editor/dialogs/create-project-
 import { RenameProjectDialog } from "@/components/editor/dialogs/rename-project-dialog";
 import { DeleteProjectDialog } from "@/components/editor/dialogs/delete-project-dialog";
 import { ShareDialog } from "@/components/editor/dialogs/share-dialog";
+import { CanvasWrapper } from "@/components/editor/canvas/canvas-wrapper";
 
 interface EditorClientProps {
   myProjects: ProjectItem[];
@@ -55,24 +56,8 @@ export function EditorClient({ myProjects, sharedProjects, activeProject, userId
         <main className="flex flex-1 overflow-hidden relative">
           {activeProject ? (
             <div className="flex-1 relative flex flex-col items-center justify-center">
-              {/* Premium Canvas Background (Dot Grid + Gradient) */}
-              <div className="absolute inset-0 z-0" style={{
-                backgroundImage: 'radial-gradient(circle at center, #2a2a30 1px, transparent 1px)',
-                backgroundSize: '24px 24px',
-                opacity: 0.4
-              }} />
-              <div className="absolute inset-0 z-0 bg-gradient-to-b from-transparent via-[#080809]/50 to-[#080809]" />
-              
-              <div className="z-10 flex flex-col items-center text-center space-y-4 p-8 rounded-2xl bg-black/40 border border-white/5 backdrop-blur-md shadow-2xl">
-                <div className="p-3 bg-cyan-500/10 text-cyan-400 rounded-full mb-2 border border-cyan-500/20 shadow-[0_0_15px_rgba(0,200,212,0.15)]">
-                  <Bot className="h-6 w-6" />
-                </div>
-                <h2 className="text-2xl font-semibold tracking-tight text-white drop-shadow-sm">
-                  {activeProject.name} Workspace
-                </h2>
-                <p className="text-sm text-cyan-100/50 max-w-sm">
-                  Collaborative canvas will be implemented here. Use the AI Assistant panel on the right to start designing.
-                </p>
+              <div className="absolute inset-0 z-0 bg-[#080809]">
+                <CanvasWrapper projectId={activeProject.id} />
               </div>
 
               {/* Right Sidebar Overlay (AI Chat) */}
